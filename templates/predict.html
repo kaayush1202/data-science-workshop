@@ -63,74 +63,65 @@
 
     <form action="/result" method="POST" class="row g-3">
 
-        <!-- Field Goal -->
-        <div class="col-md-6">
-            <label>Field Goal %</label>
-            <input type="number" step="any" min="0" max="100"
-                   name="Field_Goal_Percent" class="form-control"
-                   placeholder="e.g. 45.5" required>
-            <small class="text-muted">Typical range: 40% – 60%</small>
-        </div>
+    <!-- Height -->
+    <div class="col-md-6">
+        <label>Height (cm)</label>
+        <input type="number" step="any" min="150" max="250"
+               name="Height_cm" class="form-control"
+               placeholder="e.g. 198" required>
+        <small class="text-muted">Typical range: 170 – 220 cm</small>
+    </div>
 
-        <!-- 3 Point -->
-        <div class="col-md-6">
-            <label>Three Point %</label>
-            <input type="number" step="any" min="0" max="100"
-                   name="Three_Point_Percent" class="form-control"
-                   placeholder="e.g. 35.2" required>
-            <small class="text-muted">Typical range: 30% – 45%</small>
-        </div>
+    <!-- Seasons -->
+    <div class="col-md-6">
+        <label>Seasons Played</label>
+        <input type="number" step="1" min="0"
+               name="Seasons" class="form-control"
+               placeholder="e.g. 5" required>
+        <small class="text-muted">Years of experience</small>
+    </div>
 
-        <!-- Free Throw -->
-        <div class="col-md-6">
-            <label>Free Throw %</label>
-            <input type="number" step="any" min="0" max="100"
-                   name="Free_Throw_Percent" class="form-control"
-                   placeholder="e.g. 78.6" required>
-            <small class="text-muted">Typical range: 70% – 90%</small>
-        </div>
+    <!-- Assists -->
+    <div class="col-md-6">
+        <label>Assists</label>
+        <input type="number" step="any" min="0"
+               name="Assists" class="form-control"
+               placeholder="e.g. 5.4" required>
+        <small class="text-muted">Avg: 2 – 10 per game</small>
+    </div>
 
-        <!-- Assists -->
-        <div class="col-md-6">
-            <label>Assists</label>
-            <input type="number" step="any" min="0"
-                   name="Assists" class="form-control"
-                   placeholder="e.g. 5.4" required>
-            <small class="text-muted">Avg: 2 – 10 per game</small>
-        </div>
+    <!-- Rebounds -->
+    <div class="col-md-6">
+        <label>Rebounds</label>
+        <input type="number" step="any" min="0"
+               name="Rebounds" class="form-control"
+               placeholder="e.g. 7.2" required>
+        <small class="text-muted">Avg: 3 – 15 per game</small>
+    </div>
 
-        <!-- Rebounds -->
-        <div class="col-md-6">
-            <label>Rebounds</label>
-            <input type="number" step="any" min="0"
-                   name="Rebounds" class="form-control"
-                   placeholder="e.g. 7.2" required>
-            <small class="text-muted">Avg: 3 – 15 per game</small>
-        </div>
+    <!-- Steals -->
+    <div class="col-md-6">
+        <label>Steals</label>
+        <input type="number" step="any" min="0"
+               name="Steals" class="form-control"
+               placeholder="e.g. 1.5" required>
+        <small class="text-muted">Avg: 0 – 3 per game</small>
+    </div>
 
-        <!-- Steals -->
-        <div class="col-md-6">
-            <label>Steals</label>
-            <input type="number" step="any" min="0"
-                   name="Steals" class="form-control"
-                   placeholder="e.g. 1.5" required>
-            <small class="text-muted">Avg: 0 – 3 per game</small>
-        </div>
+    <!-- Blocks -->
+    <div class="col-md-6">
+        <label>Blocks</label>
+        <input type="number" step="any" min="0"
+               name="Blocks" class="form-control"
+               placeholder="e.g. 1.2" required>
+        <small class="text-muted">Avg: 0 – 3 per game</small>
+    </div>
 
-        <!-- Blocks -->
-        <div class="col-md-6">
-            <label>Blocks</label>
-            <input type="number" step="any" min="0"
-                   name="Blocks" class="form-control"
-                   placeholder="e.g. 1.2" required>
-            <small class="text-muted">Avg: 0 – 3 per game</small>
-        </div>
+    <div class="col-12 text-center">
+        <button type="submit" class="btn btn-primary">Predict</button>
+    </div>
 
-        <div class="col-12 text-center">
-            <button type="submit" class="btn btn-primary">Predict</button>
-        </div>
-
-    </form>
+</form>
 
 {% if result %}
     <div class="alert alert-success mt-4 text-center">

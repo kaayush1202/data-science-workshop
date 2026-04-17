@@ -4,8 +4,8 @@ import numpy as np
 
 app = Flask(__name__)
 
-# Load model (make sure file is in same folder)
-model = joblib.load("total_points_model.pkl")
+# Load model
+model = joblib.load("points_prediction_model.pkl")
 
 @app.route('/')
 def home():
@@ -18,18 +18,16 @@ def predict():
 @app.route('/result', methods=['POST'])
 def result():
     try:
-        # Get form values
-        field_goal = float(request.form['Field_Goal_Percent'])
-        three_point = float(request.form['Three_Point_Percent'])
-        free_throw = float(request.form['Free_Throw_Percent'])
-        assists = float(request.form['Assists'])
+        # Get form values (MATCH DATASET COLUMNS)
+        height = float(request.form['Height_cm'])
         rebounds = float(request.form['Rebounds'])
+        assists = float(request.form['Assists'])
         steals = float(request.form['Steals'])
         blocks = float(request.form['Blocks'])
+        seasons = float(request.form['Seasons'])
 
-        # Create input array
-        features = np.array([[field_goal, three_point, free_throw,
-                              assists, rebounds, steals, blocks]])
+        # Create input array (same order as training)
+        features = np.array([[height, rebounds, assists, steals, blocks, seasons]])
 
         # Prediction
         prediction = model.predict(features)[0]
